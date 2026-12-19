@@ -1,7 +1,7 @@
 
 import { useState, useEffect } from "react";
 import "./App.css";
-
+ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 function App() {
   const [originalUrl, setOriginalUrl] = useState("");
   const [shortUrl, setShortUrl] = useState("");
@@ -17,7 +17,7 @@ function App() {
   const fetchUrlHistory = async () => {
     try {
       const response = await fetch(
-        "http://localhost:3000/api/urls"
+        `${API_BASE_URL}/api/urls`
       );
 
       const result = await response.json();
@@ -45,7 +45,7 @@ function App() {
 
     try {
       const response = await fetch(
-        "http://localhost:3000/api/urls/shorten",
+        `${API_BASE_URL}/api/urls/shorten`,
         {
           method: "POST",
           headers: {
@@ -99,7 +99,7 @@ function App() {
 
     try {
       const response = await fetch(
-        `http://localhost:3000/api/urls/${shortCode}/stats`
+        `${API_BASE_URL}/api/urls/${shortCode}/stats`
       );
 
       const result = await response.json();
@@ -121,7 +121,7 @@ function App() {
 
   const handleHistoryCopy = async (shortCode, id) => {
     try {
-      const shortUrl = `http://localhost:3000/${shortCode}`;
+      const shortUrl = `${API_BASE_URL}/${shortCode}`;
 
       await navigator.clipboard.writeText(shortUrl);
 
@@ -247,11 +247,11 @@ function App() {
                     </a>
 
                     <a
-                      href={url.shortUrl || `http://localhost:3000/${url.shortCode}`}
+                      href={url.shortUrl || `${API_BASE_URL}/${url.shortCode}`}
                       target="_blank"
                       rel="noreferrer"
                     >
-                      http://localhost:3000/{url.shortCode}
+                      {`${API_BASE_URL}/${url.shortCode}`}
                     </a>
                   </div>
 

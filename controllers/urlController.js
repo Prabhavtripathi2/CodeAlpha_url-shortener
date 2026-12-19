@@ -116,7 +116,24 @@ const getUrlStats = async (req, res, next) => {
     }
 };
 
+const getAllUrls = async (req, res, next) => {
+    try {
+        const urls = await Url.find()
+            .sort({ createdAt: -1 })
+            .limit(10);
+
+        return res.status(200).json({
+            success: true,
+            count: urls.length,
+            data: urls
+        });
+
+    } catch (error) {
+        next(error);
+    }
+};
 
 
 
-module.exports = { createShortUrl, redirectToOriginalUrl, getUrlStats};
+
+module.exports = { createShortUrl, redirectToOriginalUrl, getUrlStats, getAllUrls};

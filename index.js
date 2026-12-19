@@ -4,10 +4,16 @@ const connectDB = require("./config/db");
 const urlRoutes = require("./routes/urlRoutes");
 const { redirectToOriginalUrl } = require("./controllers/urlController");
 const errorHandler = require("./middleware/errorHandler");
+const cors = require("cors");
 
 dotenv.config();
 
 const app = express();
+
+app.use(cors({
+    origin: "http://localhost:5173"
+}));
+
 
 app.use(express.json());
 
